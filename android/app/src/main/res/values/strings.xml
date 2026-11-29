@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">NetTrack</string>
+    <string name="label_download">Download</string>
+    <string name="label_upload">Upload</string>
+    <string name="label_today">Today</string>
+    <string name="label_this_month">This Month</string>
+    <string name="label_wifi">Wi-Fi</string>
+    <string name="label_mobile">Mobile</string>
+    <string name="label_live_rates">Live Rates</string>
+    <string name="btn_usage_access">Open Usage Access Settings</string>
+    <string name="msg_no_usage_permission">Usage access permission is required for Today and This Month totals.\nTap the button below to grant it.</string>
+    <string name="msg_monitoring_active">Monitoring active</string>
+    <string name="fmt_rate">%s/s</string>
+</resources>
