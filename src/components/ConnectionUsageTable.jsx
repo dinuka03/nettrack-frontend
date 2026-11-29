@@ -5,9 +5,27 @@ import { formatBytes } from '../utils/formatters.js'
 export function ConnectionUsageTable() {
   const { data, isLoading, isRefreshing, error, refresh } = useConnectionUsage(3000)
   const [period, setPeriod] = useState('today') // 'today' | 'thisMonth'
+  const [expandedRows, setExpandedRows] = useState({}) // { [connKey]: boolean }
 
   const currentConnection = data?.currentConnection || null
   const rows = period === 'today' ? (data?.today || []) : (data?.thisMonth || [])
+
+  const toggleRow = (connKey) => {
+    setExpandedRows(prev => ({
+      ...prev,
+      [connKey]: !prev[connKey]
+    }))
+  }
+
+  const getCategoryIcon = (category) => {
+    switch (category) {
+      case 'Browsers': return '🌐'
+      case 'Messaging': return '💬'
+      case 'Games': return '🎮'
+      case 'System': return '⚙️'
+      default: return '📦'
+    }
+  }
 
   return (
     <section className="history-container connection-usage-container" aria-label="Data Usage by Connection">
@@ -115,19 +133,91 @@ export function ConnectionUsageTable() {
               {rows.map((row, idx) => {
                 const name = row.connectionName || 'Other / Previous'
                 const isConn = row.isConnected
+                const rowKey = row.connectionName ?? `conn-${idx}`
+                const isExpanded = !!expandedRows[rowKey]
+                const apps = row.apps || []
+
                 return (
-                  <tr key={row.connectionName ?? `conn-${idx}`} className={isConn ? 'row-connected' : ''}>
-                    <td className="cell-connection">
-                      <div className="conn-name-wrapper">
-                        <span className="conn-icon">{isConn ? '📶' : '🌐'}</span>
-                        <span className="conn-name">{name}</span>
-                        {isConn && <span className="conn-status-badge">Connected</span>}
-                      </div>
-                    </td>
-                    <td className="cell-number text-download">{formatBytes(row.rxBytes)}</td>
-                    <td className="cell-number text-upload">{formatBytes(row.txBytes)}</td>
-                    <td className="cell-number cell-total">{formatBytes(row.totalBytes)}</td>
-                  </tr>
+                  <React.Fragment key={rowKey}>
+                    <tr 
+                      className={`conn-main-row ${isConn ? 'row-connected' : ''} ${isExpanded ? 'row-is-expanded' : ''}`}
+                      onClick={() => toggleRow(rowKey)}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      <td className="cell-connection">
+                        <div className="conn-name-wrapper">
+                          <button
+                            type="button"
+                            className={`expand-toggle-btn ${isExpanded ? 'expanded' : ''}`}
+                            aria-expanded={isExpanded}
+                            aria-label={isExpanded ? `Collapse ${name} details` : `Expand ${name} details`}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              toggleRow(rowKey)
+                            }}
+                          >
+                            <span className="expand-arrow">{isExpanded ? '▼' : '▶'}</span>
+                          </button>
+                          <span className="conn-icon">{isConn ? '📶' : '🌐'}</span>
+                          <span className="conn-name">{name}</span>
+                          {isConn && <span className="conn-status-badge">Connected</span>}
+                        </div>
+                      </td>
+                      <td className="cell-number text-download">{formatBytes(row.rxBytes)}</td>
+                      <td className="cell-number text-upload">{formatBytes(row.txBytes)}</td>
+                      <td className="cell-number cell-total">{formatBytes(row.totalBytes)}</td>
+                    </tr>
+                    {isExpanded && (
+                      <tr className="expanded-app-row">
+                        <td colSpan={4} className="nested-app-cell">
+                          <div className="app-breakdown-wrapper">
+                            {apps.length > 0 ? (
+                              <table className="app-breakdown-table" aria-label={`Apps using data on ${name}`}>
+                                <thead>
+                                  <tr>
+                                    <th scope="col" className="col-app-name">App</th>
+                                    <th scope="col" className="col-app-category">Category</th>
+                                    <th scope="col" className="col-number">Downloaded</th>
+                                    <th scope="col" className="col-number">Uploaded</th>
+                                    <th scope="col" className="col-number">Total</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {apps.map((app, appIdx) => {
+                                    const isUnattr = app.appName === 'Unattributed Traffic' || app.appName === 'Unattributed / System'
+                                    return (
+                                      <tr 
+                                        key={`${app.appName}-${appIdx}`} 
+                                        className={`app-usage-row ${isUnattr ? 'app-row-unattributed' : ''}`}
+                                      >
+                                        <td className="cell-app-name">
+                                          <span className="app-icon">{getCategoryIcon(app.category)}</span>
+                                          <span className="app-title">{app.appName}</span>
+                                        </td>
+                                        <td className="cell-app-category">
+                                          <span className={`category-badge cat-${(app.category || 'other').toLowerCase()}`}>
+                                            {app.category || 'Other'}
+                                          </span>
+                                        </td>
+                                        <td className="cell-number text-download">{formatBytes(app.rxBytes)}</td>
+                                        <td className="cell-number text-upload">{formatBytes(app.txBytes)}</td>
+                                        <td className="cell-number cell-total">{formatBytes(app.totalBytes)}</td>
+                                      </tr>
+                                    )
+                                  })}
+                                </tbody>
+                              </table>
+                            ) : (
+                              <div className="empty-apps-notice">
+                                <span className="notice-icon">ℹ️</span>
+                                <span>No per-app network usage recorded for this connection profile yet.</span>
+                              </div>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </React.Fragment>
                 )
               })}
             </tbody>
