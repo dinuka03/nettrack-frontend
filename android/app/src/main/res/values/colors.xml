@@ -1,0 +1,11 @@
+<resources>
+    <color name="teal_700">#FF0F766E</color>
+    <color name="teal_200">#FF99F6E4</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="surface">#FFF8FAFC</color>
+    <color name="card_bg">#FFFFFFFF</color>
+    <color name="text_primary">#FF0F172A</color>
+    <color name="text_secondary">#FF475569</color>
+    <color name="rate_down">#FF0EA5E9</color>
+    <color name="rate_up">#FFF97316</color>
+</resources>
