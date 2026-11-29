@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Android Studio / local config
+local.properties
+*.iml
+.idea/
+
+# Signing keys & generated APKs
+*.jks
+*.keystore
+*.apk
+*.aab
