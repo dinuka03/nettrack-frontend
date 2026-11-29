@@ -36,7 +36,7 @@ export function formatHistoryRecord(record) {
       uploaded: '—',
       total: '—',
       duration: '—',
-      interfaceName: 'wlp3s0',
+      interfaceName: '—',
     }
   }
 
@@ -50,7 +50,7 @@ export function formatHistoryRecord(record) {
     uploaded: formatBytes(record.txBytesDelta),
     total: formatBytes(totalBytes),
     duration: formatDuration(record.durationSeconds),
-    interfaceName: record.interfaceName || 'wlp3s0',
+    interfaceName: record.interfaceName || '—',
   }
 }
 

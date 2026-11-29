@@ -136,3 +136,16 @@ nettrack-frontend/
     ├── statusHelper.test.js     # Unit tests for status & failure mappings
     └── historyHelper.test.js    # Unit tests for history record processing
 ```
+
+
+## Production Packaging (Single Origin with Spring Boot)
+
+After running `npm run build`, the generated `dist/` assets are automatically bundled into the Spring Boot JAR when building `../nettrack-backend` with `mvn clean package`:
+
+```bash
+npm ci && npm test && npm run build
+cd ../nettrack-backend && mvn clean package
+java -jar target/nettrack-backend-0.0.1-SNAPSHOT.jar
+```
+
+The built dashboard and API are served together on `http://localhost:8080`, using `data/nettrack.db` for SQLite persistence.

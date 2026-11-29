@@ -35,7 +35,7 @@ export function getStatusConfig(status, networkError, isRetainingPrevious, lastA
       return {
         label: 'Active Monitoring',
         tone: 'ready',
-        description: 'Real-time network transfer rates are being calculated for wlp3s0.',
+        description: 'Real-time network transfer rates are being calculated for the monitored interface.',
         hasRates: true,
         pulseDot: true,
       }
@@ -62,7 +62,7 @@ export function getStatusConfig(status, networkError, isRetainingPrevious, lastA
       return {
         label: 'Sampling Error',
         tone: 'error',
-        description: 'Backend sampling error. Interface wlp3s0 may be unavailable or counters could not be read.',
+        description: 'Backend sampling error. The monitored interface may be unavailable or counters could not be read.',
         hasRates: false,
         pulseDot: false,
       }
