@@ -48,7 +48,7 @@ body {
   justify-content: center;
   align-items: flex-start;
   min-height: 100vh;
-  padding: 2rem 1rem;
+  padding: 2rem 1rem 5.5rem 1rem;
 }
 
 .app-layout {
@@ -878,4 +878,129 @@ body {
 .row-connected {
   background-color: rgba(56, 189, 248, 0.04);
 }
+
+/* Fixed Bottom Speed Bar */
+.fixed-speed-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: rgba(11, 17, 32, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--card-border);
+  padding: 0.65rem 1.5rem;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.speed-bar-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.speed-bar-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.speed-status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.speed-status-indicator.ready {
+  background-color: var(--success);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+
+.speed-status-indicator.pending {
+  background-color: var(--warning);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+}
+
+.speed-status-indicator.error {
+  background-color: var(--error);
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.6);
+}
+
+.speed-bar-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.speed-bar-network {
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.speed-bar-rates {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.speed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--code-bg);
+  border: 1px solid var(--card-border);
+  font-size: 0.9rem;
+}
+
+.download-pill {
+  border-color: rgba(56, 189, 248, 0.3);
+  background-color: rgba(56, 189, 248, 0.08);
+}
+
+.upload-pill {
+  border-color: rgba(129, 140, 248, 0.3);
+  background-color: rgba(129, 140, 248, 0.08);
+}
+
+.speed-arrow {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.download-arrow {
+  color: var(--download-color);
+}
+
+.upload-arrow {
+  color: var(--upload-color);
+}
+
+.speed-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.speed-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  min-width: 5.5rem;
+  text-align: right;
+}
+
 
