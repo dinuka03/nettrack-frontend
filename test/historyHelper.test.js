@@ -69,7 +69,7 @@ test('formatHistoryRecord: safely handles missing, invalid, or null fields', () 
     uploaded: '—',
     total: '—',
     duration: '—',
-    interfaceName: 'wlp3s0',
+    interfaceName: '—',
   })
 
   const corruptRecord = {
@@ -89,7 +89,7 @@ test('formatHistoryRecord: safely handles missing, invalid, or null fields', () 
   assert.strictEqual(formatted.total, '—')
   assert.strictEqual(formatted.duration, '—')
   assert.strictEqual(formatted.recordedTime, '—')
-  assert.strictEqual(formatted.interfaceName, 'wlp3s0')
+  assert.strictEqual(formatted.interfaceName, '—')
 })
 
 test('History list: preserves newest-first backend order', () => {
