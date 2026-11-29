@@ -796,3 +796,86 @@ body {
   border-top: 1px dashed var(--card-border);
   color: var(--text-main);
 }
+
+/* Connection Table Custom Styles */
+.connection-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.period-toggle-group {
+  display: inline-flex;
+  background-color: var(--code-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.period-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.825rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.period-toggle-btn:hover {
+  color: var(--text-main);
+}
+
+.period-toggle-btn.active {
+  background-color: var(--card-bg);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.current-conn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  background-color: rgba(56, 189, 248, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+  padding: 3px 10px;
+}
+
+.conn-name-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conn-icon {
+  font-size: 1rem;
+}
+
+.conn-name {
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.conn-status-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background-color: rgba(52, 211, 153, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.row-connected {
+  background-color: rgba(56, 189, 248, 0.04);
+}
+
