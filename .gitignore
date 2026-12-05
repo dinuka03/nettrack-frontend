@@ -30,3 +30,9 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+# Android standalone project lives on feature/android-v1
+/android/
+/public/favicon.ico
+/public/NetTrack.png
+
+
